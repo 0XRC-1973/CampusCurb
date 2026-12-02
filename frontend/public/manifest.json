@@ -1,0 +1,18 @@
+{
+  "name": "CampusCurb - Student Survival OS",
+  "short_name": "CampusCurb",
+  "description": "Smart Campus OS for Attendance, Digital ID, PG Finder, Roommates, and AI Study Coach.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060913",
+  "theme_color": "#10b981",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
