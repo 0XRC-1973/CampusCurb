@@ -4,8 +4,37 @@ import { protect } from '../middleware/auth.js';
 
 const router = express.Router();
 
+const SUPER_ADMIN_EMAIL = 'rimishsrivastava3@gmail.com';
+
+// Strict Super Admin Guard (Sirf rimishsrivastava3@gmail.com ko allow karega)
+async function onlySuperAdmin(req, res, next) {
+  try {
+    const userId = req.user?.id || req.user?.userId || req.userId;
+    let email = req.user?.email;
+
+    if (!email && userId) {
+      const dbUser = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { email: true }
+      });
+      email = dbUser?.email;
+    }
+
+    if (!email || email.toLowerCase().trim() !== SUPER_ADMIN_EMAIL) {
+      return res.status(403).json({
+        success: false,
+        message: 'Access Denied: Admin Panel sirf Super Admin ke liye locked hai.'
+      });
+    }
+
+    next();
+  } catch (error) {
+    return res.status(403).json({ success: false, message: 'Unauthorized' });
+  }
+}
+
 // 1. PLATFORM OVERVIEW STATS + ALL USERS, PGs & MASTER ATTENDANCE REGISTER
-router.get('/dashboard', protect, async (req, res) => {
+router.get('/dashboard', protect, onlySuperAdmin, async (req, res) => {
   try {
     const [users, pgListings, totalSubjects, totalRequests, attendanceRecords] = await Promise.all([
       prisma.user.findMany({
@@ -84,7 +113,7 @@ router.get('/dashboard', protect, async (req, res) => {
 });
 
 // 2. TOGGLE USER VERIFICATION BADGE
-router.patch('/users/:id/verify', protect, async (req, res) => {
+router.patch('/users/:id/verify', protect, onlySuperAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const user = await prisma.user.findUnique({ where: { id } });
@@ -102,7 +131,7 @@ router.patch('/users/:id/verify', protect, async (req, res) => {
 });
 
 // 3. TOGGLE PG VERIFICATION OR DELETE FAKE LISTING
-router.patch('/pg/:id/verify', protect, async (req, res) => {
+router.patch('/pg/:id/verify', protect, onlySuperAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     const pg = await prisma.pgListing.findUnique({ where: { id } });
@@ -119,7 +148,7 @@ router.patch('/pg/:id/verify', protect, async (req, res) => {
   }
 });
 
-router.delete('/pg/:id', protect, async (req, res) => {
+router.delete('/pg/:id', protect, onlySuperAdmin, async (req, res) => {
   try {
     await prisma.pgListing.delete({ where: { id: req.params.id } });
     res.json({ success: true, message: 'PG listing removed' });

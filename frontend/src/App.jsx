@@ -225,6 +225,9 @@ function App() {
     );
   }
 
+  const isSuperAdmin =
+    user?.email?.toLowerCase().trim() === 'rimishsrivastava3@gmail.com';
+
   const nav = [
     { label: 'Overview', icon: Home },
     { label: 'Attendance', icon: CalendarCheck },
@@ -232,7 +235,7 @@ function App() {
     { label: 'PG Finder', icon: BedDouble },
     { label: 'Roommate Finder', icon: Users },
     { label: 'My Profile', icon: UserCircle },
-    { label: 'Admin Panel', icon: ShieldAlert }
+    ...(isSuperAdmin ? [{ label: 'Admin Panel', icon: ShieldAlert }] : [])
   ];
 
   const firstName = user.name.split(' ')[0];
@@ -592,9 +595,16 @@ function App() {
             <RoommateFinder />
           ) : active === 'My Profile' ? (
             <ProfilePage user={user} onUserUpdated={(updated) => setUser(updated)} />
-          ) : (
+          ) : active === 'Admin Panel' && isSuperAdmin ? (
             <AdminPanel />
+          ) : (
+            <div className="placeholder-panel">
+              <div className="placeholder-icon"><ShieldAlert size={26} /></div>
+              <h2>Access Denied</h2>
+              <p>Admin Panel is strictly restricted to the Super Admin.</p>
+            </div>
           )}
+          
 
           <section className="bottom-grid">
             <article className="info-card"><div className="info-icon mint"><Home size={19} /></div><div><b>Pincode Living Hub</b><p>Verified student PGs and flats, without broker confusion.</p><button onClick={() => setActive('PG Finder')}>Explore living <ChevronRight size={15} /></button></div></article>
