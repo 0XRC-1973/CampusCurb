@@ -237,6 +237,6 @@ VITE_API_URL="http://localhost:5000"
 ---
 
 <div align="center">
-  <p>Built with 💚 by <strong>Kartik Mishra</strong></p>
+  <p>Built with 💚 by <strong>Rimish Chandra Srivastava</strong></p>
   <p>⭐ Star this repository if you found it helpful!</p>
 </div>
