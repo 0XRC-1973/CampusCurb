@@ -33,6 +33,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [active, setActive] = useState('Overview');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [subjects, setSubjects] = useState([]);
   const [overall, setOverall] = useState({ present: 0, total: 0, percentage: 0 });
   const [apiStatus, setApiStatus] = useState('Checking');
@@ -245,16 +246,39 @@ function App() {
   return (
     <div className="app-shell">
       <ThreeBackground />
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-mark">C</div>
-          <div><strong>CampusCurb</strong><span>STUDENT SURVIVAL OS</span></div>
+      {/* Mobile Backdrop Overlay */}
+      {mobileMenuOpen && (
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 md:hidden"
+        />
+      )}
+
+      <aside className={`sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
+        <div className="brand" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div className="brand-mark">C</div>
+            <div><strong>CampusCurb</strong><span>STUDENT SURVIVAL OS</span></div>
+          </div>
+          <button
+            onClick={() => setMobileMenuOpen(false)}
+            className="md:hidden text-slate-400 hover:text-white p-1"
+            aria-label="Close Menu"
+          >
+            <X size={20} />
+          </button>
         </div>
         <div className="workspace-label">WORKSPACE</div>
         <nav>
           {nav.map(({ label, icon: Icon }) => (
-            <button key={label} className={`nav-item ${active === label ? 'active' : ''}`}
-              onClick={() => setActive(label)}>
+            <button
+              key={label}
+              className={`nav-item ${active === label ? 'active' : ''}`}
+              onClick={() => {
+                setActive(label);
+                setMobileMenuOpen(false);
+              }}
+            >
               <Icon size={18} /> <span>{label}</span>
               {active === label && <span className="nav-dot" />}
             </button>
@@ -298,7 +322,14 @@ function App() {
 
       <main className="main">
         <header className="topbar">
-          <div className="mobile-brand"><Menu size={19} /> CampusCurb</div>
+          <button
+  type="button"
+  onClick={() => setMobileMenuOpen(true)}
+  className="mobile-brand"
+  style={{ background: 'transparent', border: 'none', color: 'inherit', cursor: 'pointer' }}
+>
+  <Menu size={22} /> CampusCurb
+</button>
           <div className="breadcrumb">Workspace <span>/</span> {active}</div>
           <div className="top-actions" style={{ position: 'relative' }}>
             <button

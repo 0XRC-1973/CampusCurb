@@ -823,3 +823,33 @@ option {
 select {
   color-scheme: dark;
 }
+
+
+@media (max-width: 900px) {
+  .mobile-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .sidebar {
+    display: flex !important;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 82vw;
+    z-index: 50 !important;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease-in-out;
+    background: #060913 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+}
